@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Dashboard IF5000{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'servicios/css/style.css' %}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-content">
+      <div class="header-title">
+        <i class="ti ti-server"></i>
+        <div>
+          <h1>Proyecto IF5000</h1>
+          <p>Redes y Comunicaciones de Datos — UCR Sede de Occidente</p>
+        </div>
+      </div>
+      <div class="header-info">
+        <div class="info-item"><span class="label">Integrantes</span><span>Kendall · Sebas · Mariangel · Alejandro</span></div>
+        <div class="info-item"><span class="label">Profesor</span><span>MCi. W. Mauricio Fernández Araya</span></div>
+        <div class="info-item"><span class="label">Entrega</span><span>29 de junio de 2026</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <span>Dashboard IF5000 · UCR Sede de Occidente · 2026</span>
+    <span id="last-update"></span>
+  </footer>
+
+  {% block extra_js %}{% endblock %}
+
+</body>
+</html>

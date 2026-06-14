@@ -1,0 +1,95 @@
+
+{% extends 'servicios/base.html' %}
+{% load static %}
+
+{% block title %}
+  Dashboard IF5000
+{% endblock %}
+
+{% block content %}
+  <!-- SERVICIOS -->
+  <section class="section">
+    <h2 class="section-title"><i class="ti ti-layout-grid"></i> Servicios</h2>
+    <div class="services-grid" id="services-grid">
+      <div class="loading">Verificando servicios...</div>
+    </div>
+  </section>
+
+  <!-- MÉTRICAS -->
+  <section class="section">
+    <h2 class="section-title"><i class="ti ti-activity"></i> Métricas del servidor</h2>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">
+          <i class="ti ti-cpu"></i> CPU
+        </div>
+        <div class="metric-value" id="cpu-value">—%</div>
+        <div class="progress-bar">
+          <div class="progress-fill cpu-fill" id="cpu-bar"></div>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">
+          <i class="ti ti-device-desktop"></i> RAM
+        </div>
+        <div class="metric-value" id="ram-value">— GB</div>
+        <div class="progress-bar">
+          <div class="progress-fill ram-fill" id="ram-bar"></div>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">
+          <i class="ti ti-database"></i> Disco
+        </div>
+        <div class="metric-value" id="disk-value">— GB</div>
+        <div class="progress-bar">
+          <div class="progress-fill disk-fill" id="disk-bar"></div>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">
+          <i class="ti ti-clock"></i> Uptime
+        </div>
+        <div class="metric-value small" id="uptime-value">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">
+          <i class="ti ti-apps"></i> Procesos
+        </div>
+        <div class="metric-value" id="processes-value">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">
+          <i class="ti ti-brand-docker"></i> Contenedores
+        </div>
+        <div class="metric-value" id="containers-count">—</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENEDORES DOCKER -->
+  <section class="section">
+    <h2 class="section-title"><i class="ti ti-brand-docker"></i> Contenedores Docker</h2>
+    <div class="table-wrapper">
+      <table class="containers-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Estado</th>
+            <th>Imagen</th>
+            <th>Puertos</th>
+          </tr>
+        </thead>
+        <tbody id="containers-tbody">
+          <tr>
+            <td colspan="4" class="loading">Cargando contenedores...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'servicios/js/dashboard.js' %}"></script>
+{% endblock %}
