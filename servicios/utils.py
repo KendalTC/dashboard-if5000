@@ -1,6 +1,8 @@
 import psutil
 import requests
 import docker
+import json as json_module
+import collections
 from datetime import datetime
 
 SERVICES = [
@@ -35,6 +37,30 @@ SERVICES = [
         'port': 8053,
         'color': '#F60D1A',
         'icon': 'shield',
+    },
+    {
+        'name': 'Prometheus',
+        'description': 'Recolección y almacenamiento de métricas — CPU, RAM, red y contenedores',
+        'url': 'http://100.91.206.50:9090',
+        'port': 9090,
+        'color': '#E6522C',
+        'icon': 'chart-line',
+    },
+    {
+        'name': 'Grafana',
+        'description': 'Visualización de métricas — dashboards interactivos en tiempo real',
+        'url': 'http://100.91.206.50:3000',
+        'port': 3000,
+        'color': '#F46800',
+        'icon': 'chart-bar',
+    },
+    {
+        'name': 'cAdvisor',
+        'description': 'Métricas de rendimiento por contenedor Docker en tiempo real',
+        'url': 'http://100.91.206.50:8082',
+        'port': 8082,
+        'color': '#4285F4',
+        'icon': 'container',
     },
 ]
 
@@ -102,3 +128,61 @@ def get_containers():
         return result
     except Exception as e:
         return []
+
+
+def _tail(filepath, n=3000):
+    with open(filepath, 'r', errors='ignore') as f:
+        return list(collections.deque(f, maxlen=n))
+
+
+def get_soc_stats():
+    today = datetime.now().strftime('%Y-%m-%d')
+    stats = {
+        'fail2ban_ok': False,
+        'banned_ips': 'N/A',
+        'bans_today': 'N/A',
+        'suricata_ok': False,
+        'alerts_today': 'N/A',
+        'last_alert': 'N/A',
+    }
+
+    try:
+        lines = _tail('/var/log/fail2ban.log')
+        stats['fail2ban_ok'] = True
+        banned = set()
+        bans_today = 0
+        for line in lines:
+            if ' Ban ' in line:
+                ip = line.strip().split()[-1]
+                banned.add(ip)
+                if today in line:
+                    bans_today += 1
+            elif ' Unban ' in line:
+                ip = line.strip().split()[-1]
+                banned.discard(ip)
+        stats['banned_ips'] = len(banned)
+        stats['bans_today'] = bans_today
+    except Exception:
+        pass
+
+    try:
+        lines = _tail('/var/log/suricata/eve.json')
+        stats['suricata_ok'] = True
+        alerts_today = 0
+        last_sig = None
+        for line in reversed(lines):
+            try:
+                event = json_module.loads(line)
+                if event.get('event_type') == 'alert':
+                    if today in event.get('timestamp', ''):
+                        alerts_today += 1
+                    if last_sig is None:
+                        last_sig = event.get('alert', {}).get('signature', 'Desconocida')
+            except Exception:
+                continue
+        stats['alerts_today'] = alerts_today
+        stats['last_alert'] = last_sig or 'Ninguna'
+    except Exception:
+        pass
+
+    return stats

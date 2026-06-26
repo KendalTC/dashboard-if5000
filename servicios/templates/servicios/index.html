@@ -88,6 +88,49 @@
       </table>
     </div>
   </section>
+
+  <!-- SEGURIDAD SOC -->
+  <section class="section">
+    <h2 class="section-title"><i class="ti ti-shield-lock"></i> Seguridad</h2>
+    <div class="soc-services">
+      <span class="soc-badge" id="soc-badge-fail2ban">
+        <i class="ti ti-ban"></i> Fail2ban <span class="soc-status-dot" id="soc-dot-fail2ban"></span>
+      </span>
+      <span class="soc-badge" id="soc-badge-suricata">
+        <i class="ti ti-radar"></i> Suricata IDS <span class="soc-status-dot" id="soc-dot-suricata"></span>
+      </span>
+    </div>
+    <div class="soc-grid">
+      <div class="soc-card">
+        <div class="soc-icon"><i class="ti ti-ban"></i></div>
+        <div class="soc-body">
+          <div class="soc-label">IPs baneadas activas</div>
+          <div class="soc-value" id="soc-banned">—</div>
+        </div>
+      </div>
+      <div class="soc-card">
+        <div class="soc-icon"><i class="ti ti-clock-hour-4"></i></div>
+        <div class="soc-body">
+          <div class="soc-label">Bans SSH hoy</div>
+          <div class="soc-value" id="soc-bans-today">—</div>
+        </div>
+      </div>
+      <div class="soc-card">
+        <div class="soc-icon"><i class="ti ti-alert-triangle"></i></div>
+        <div class="soc-body">
+          <div class="soc-label">Alertas IDS hoy</div>
+          <div class="soc-value" id="soc-alerts">—</div>
+        </div>
+      </div>
+      <div class="soc-card soc-card-wide">
+        <div class="soc-icon"><i class="ti ti-radar-2"></i></div>
+        <div class="soc-body">
+          <div class="soc-label">Última alerta Suricata</div>
+          <div class="soc-value soc-value-sm" id="soc-last-alert">—</div>
+        </div>
+      </div>
+    </div>
+  </section>
 {% endblock %}
 
 {% block extra_js %}

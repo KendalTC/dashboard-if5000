@@ -1,5 +1,15 @@
 const REFRESH_INTERVAL = 30000;
 
+// ── Reloj del header ──
+function startClock() {
+  function tick() {
+    const el = document.getElementById('header-time');
+    if (el) el.textContent = new Date().toLocaleTimeString('es-CR');
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+
 // ── Servicios ──
 async function loadServices() {
   try {
@@ -97,6 +107,40 @@ async function loadContainers() {
   }
 }
 
+// ── Seguridad SOC ──
+async function loadSecurity() {
+  try {
+    const res = await fetch('/api/security/');
+    const data = await res.json();
+    if (!data.ok) return;
+
+    const d = data.data;
+
+    const dotFail2ban = document.getElementById('soc-dot-fail2ban');
+    const dotSuricata = document.getElementById('soc-dot-suricata');
+
+    if (dotFail2ban) {
+      dotFail2ban.className = 'soc-status-dot ' + (d.fail2ban_ok ? 'ok' : 'na');
+    }
+    if (dotSuricata) {
+      dotSuricata.className = 'soc-status-dot ' + (d.suricata_ok ? 'ok' : 'na');
+    }
+
+    const set = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    set('soc-banned',      d.banned_ips);
+    set('soc-bans-today',  d.bans_today);
+    set('soc-alerts',      d.alerts_today);
+    set('soc-last-alert',  d.last_alert);
+
+  } catch (e) {
+    console.error('Error cargando SOC:', e);
+  }
+}
+
 // ── Actualizar timestamp ──
 function updateTimestamp() {
   const el = document.getElementById('last-update');
@@ -108,9 +152,10 @@ function updateTimestamp() {
 
 // ── Ciclo principal ──
 async function refresh() {
-  await Promise.all([loadServices(), loadMetrics(), loadContainers()]);
+  await Promise.all([loadServices(), loadMetrics(), loadContainers(), loadSecurity()]);
   updateTimestamp();
 }
 
+startClock();
 refresh();
 setInterval(refresh, REFRESH_INTERVAL);

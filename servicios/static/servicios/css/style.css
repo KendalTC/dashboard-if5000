@@ -64,25 +64,22 @@ body {
   margin-top: 0.2rem;
 }
 
-.header-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+.header-clock {
   text-align: right;
 }
 
-.info-item {
-  display: flex;
-  gap: 0.6rem;
-  align-items: center;
-  justify-content: flex-end;
-  font-size: 0.82rem;
-  color: var(--text-secondary);
+.clock-time {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
 }
 
-.info-item .label {
-  color: var(--accent-blue);
-  font-weight: 500;
+.clock-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
 }
 
 /* ── Main ── */
@@ -303,11 +300,87 @@ body {
   padding: 1rem;
 }
 
+/* ── SOC / Seguridad ── */
+.soc-services {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.soc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.soc-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  display: inline-block;
+}
+
+.soc-status-dot.ok     { background: var(--accent-green); box-shadow: 0 0 5px var(--accent-green); }
+.soc-status-dot.na     { background: var(--text-muted); }
+
+.soc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.2rem;
+}
+
+.soc-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-yellow);
+  border-radius: var(--radius);
+  padding: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.soc-card-wide {
+  grid-column: span 2;
+}
+
+.soc-icon .ti {
+  font-size: 1.6rem;
+  color: var(--accent-yellow);
+}
+
+.soc-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.3rem;
+}
+
+.soc-value {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.soc-value-sm {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  word-break: break-word;
+}
+
 /* ── Responsive ── */
 @media (max-width: 768px) {
   .header-content { flex-direction: column; align-items: flex-start; }
-  .header-info { text-align: left; }
-  .info-item { justify-content: flex-start; }
+  .header-clock { text-align: left; }
   .main { padding: 1rem; }
   .metric-value { font-size: 1.4rem; }
+  .soc-card-wide { grid-column: span 1; }
 }
